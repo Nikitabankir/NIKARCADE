@@ -1,0 +1,1619 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#10101a">
+<title>NIKARCADE — Играй без ограничений</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
+
+:root {
+  --bg: #0d0d16;
+  --panel: #151522;
+  --panel2: #1d1d2c;
+  --text: #f5f4ff;
+  --muted: #9292a9;
+  --border: #29293b;
+  --purple: #9367ff;
+  --purple2: #6d45e9;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: Inter, Arial, sans-serif;
+  min-height: 100vh;
+}
+
+button, input { font: inherit; }
+
+button { cursor: pointer; }
+
+header {
+  height: 75px;
+  padding: 0 6%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--border);
+  background: #10101af5;
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  backdrop-filter: blur(16px);
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 21px;
+  font-weight: 900;
+  letter-spacing: -1px;
+}
+
+.logo-icon {
+  width: 40px;
+  height: 40px;
+  display: grid;
+  place-items: center;
+  border-radius: 13px;
+  background: linear-gradient(135deg,#ad85ff,#633be5);
+  box-shadow: 0 5px 25px #8458ff55;
+  font-size: 22px;
+}
+
+.logo span { color: #ab8bff; }
+
+.header-right {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+.online {
+  color: #83e9ad;
+  font-size: 12px;
+  display: flex;
+  gap: 7px;
+  align-items: center;
+}
+
+.online::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #57d98c;
+  box-shadow: 0 0 12px #57d98c;
+}
+
+.profile {
+  border: 1px solid var(--border);
+  background: var(--panel);
+  color: var(--text);
+  border-radius: 11px;
+  padding: 9px 13px;
+  font-size: 12px;
+}
+
+main {
+  max-width: 1250px;
+  margin: auto;
+  padding: 50px 30px 70px;
+}
+
+.hero {
+  min-height: 285px;
+  padding: 42px;
+  border-radius: 25px;
+  border: 1px solid #443264;
+  background:
+    radial-gradient(ellipse at 85% 20%,#8050d744,transparent 35%),
+    radial-gradient(ellipse at 15% 100%,#512e9c44,transparent 40%),
+    linear-gradient(115deg,#1d1930,#171626 60%,#211b34);
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+}
+
+.hero-content { position: relative; z-index: 1; }
+
+.hero-label {
+  display: inline-flex;
+  background: #9d7bff1c;
+  border: 1px solid #9770ff50;
+  color: #c6b1ff;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 1.2px;
+  padding: 8px 12px;
+  border-radius: 30px;
+  margin-bottom: 19px;
+}
+
+.hero h1 {
+  font-size: clamp(36px,5vw,58px);
+  letter-spacing: -3px;
+  margin: 0 0 14px;
+  line-height: 1.1;
+}
+
+.gradient {
+  background: linear-gradient(90deg,#c4a8ff,#8b71ff,#6faaff);
+  color: transparent;
+  -webkit-background-clip: text;
+  background-clip: text;
+}
+
+.hero p {
+  color: #aaa8bd;
+  font-size: 14px;
+  line-height: 1.8;
+  max-width: 470px;
+  margin: 0 0 25px;
+}
+
+.hero-button {
+  border: 0;
+  padding: 13px 20px;
+  border-radius: 11px;
+  font-weight: 800;
+  font-size: 13px;
+  color: white;
+  background: linear-gradient(110deg,#986eff,#7048ed);
+  box-shadow: 0 7px 25px #8056ff40;
+}
+
+.hero-button:hover { filter: brightness(1.15); }
+
+.hero-art {
+  position: absolute;
+  right: 9%;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 145px;
+  filter: drop-shadow(0 10px 35px #9a72ff66);
+  opacity: .9;
+  user-select: none;
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(3,1fr);
+  gap: 15px;
+  margin: 25px 0 43px;
+}
+
+.stat {
+  padding: 18px 20px;
+  border: 1px solid var(--border);
+  background: var(--panel);
+  border-radius: 15px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.stat-icon {
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+  display: grid;
+  place-items: center;
+  background: #9169ff21;
+  font-size: 20px;
+}
+
+.stat-number { font-size: 19px; font-weight: 900; }
+.stat-label { color: var(--muted); font-size: 11px; margin-top: 4px; }
+
+.section-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 20px;
+}
+
+.section-heading h2 {
+  margin: 0;
+  font-size: 24px;
+  letter-spacing: -1px;
+}
+
+.section-heading p {
+  color: var(--muted);
+  font-size: 12px;
+  margin: 6px 0 0;
+}
+
+.search {
+  width: 240px;
+  padding: 12px 14px;
+  border-radius: 11px;
+  border: 1px solid var(--border);
+  background: var(--panel);
+  color: white;
+  outline: none;
+  font-size: 12px;
+}
+
+.search:focus { border-color: var(--purple); }
+.search::placeholder { color: #74748a; }
+
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+  margin-bottom: 23px;
+}
+
+.filter {
+  border: 1px solid var(--border);
+  color: #aaa9bd;
+  background: var(--panel);
+  padding: 9px 14px;
+  border-radius: 9px;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.filter.active, .filter:hover {
+  color: white;
+  background: #8459ed2b;
+  border-color: #8863e9;
+}
+
+.games-grid {
+  display: grid;
+  grid-template-columns: repeat(3,minmax(0,1fr));
+  gap: 18px;
+}
+
+.game-card {
+  border: 1px solid var(--border);
+  background: var(--panel);
+  border-radius: 17px;
+  overflow: hidden;
+  transition: .2s;
+  min-width: 0;
+}
+
+.game-card:hover {
+  transform: translateY(-5px);
+  border-color: #7652c7;
+  box-shadow: 0 12px 35px #0004;
+}
+
+.game-art {
+  height: 155px;
+  display: grid;
+  place-items: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.game-art::before,
+.game-art::after {
+  content: "";
+  position: absolute;
+  width: 170px;
+  height: 170px;
+  border-radius: 50%;
+  background: #ffffff0c;
+}
+
+.game-art::before { top: -110px; left: -35px; }
+.game-art::after { bottom: -130px; right: -20px; }
+
+.game-emoji {
+  font-size: 76px;
+  z-index: 1;
+  filter: drop-shadow(0 10px 16px #0005);
+  transition: .2s;
+}
+
+.game-card:hover .game-emoji { transform: scale(1.12) rotate(-5deg); }
+
+.art-snake { background: linear-gradient(135deg,#153e35,#1b7952); }
+.art-memory { background: linear-gradient(135deg,#30234e,#7546b8); }
+.art-clicker { background: linear-gradient(135deg,#59351a,#b77824); }
+.art-pong { background: linear-gradient(135deg,#173a57,#246f9c); }
+.art-racing { background: linear-gradient(135deg,#48212b,#a83d56); }
+.art-2048 { background: linear-gradient(135deg,#493b20,#9b7733); }
+
+.game-tag {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  z-index: 2;
+  background: #10101aab;
+  border: 1px solid #ffffff20;
+  color: #eee;
+  border-radius: 7px;
+  padding: 6px 9px;
+  font-size: 9px;
+  font-weight: 800;
+}
+
+.game-info { padding: 17px; }
+
+.game-info h3 {
+  margin: 0 0 8px;
+  font-size: 16px;
+}
+
+.game-info p {
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 1.6;
+  min-height: 36px;
+  margin: 0 0 15px;
+}
+
+.game-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.best-score { color: #b7a0ff; font-size: 10px; }
+
+.play-button {
+  border: 0;
+  background: #8459e9;
+  color: white;
+  padding: 9px 16px;
+  border-radius: 9px;
+  font-size: 11px;
+  font-weight: 800;
+}
+
+.play-button:hover { background: #9b75ff; }
+
+.empty {
+  display: none;
+  text-align: center;
+  color: var(--muted);
+  padding: 45px 10px;
+  border: 1px dashed var(--border);
+  border-radius: 15px;
+  grid-column: 1/-1;
+}
+
+footer {
+  border-top: 1px solid var(--border);
+  background: #10101a;
+  text-align: center;
+  padding: 25px 15px;
+  color: var(--muted);
+  font-size: 11px;
+}
+
+/* GAME WINDOW */
+
+.modal {
+  position: fixed;
+  inset: 0;
+  background: #05050bdc;
+  backdrop-filter: blur(10px);
+  z-index: 20;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 15px;
+}
+
+.modal.show { display: flex; }
+
+.modal-box {
+  width: min(760px,100%);
+  max-height: 94vh;
+  overflow-y: auto;
+  background: #151522;
+  border: 1px solid #3d3657;
+  border-radius: 20px;
+  box-shadow: 0 25px 100px #0009;
+  padding: 22px;
+}
+
+.modal-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 15px;
+  margin-bottom: 15px;
+}
+
+.modal-title { font-size: 19px; font-weight: 900; }
+
+.modal-subtitle {
+  font-size: 11px;
+  color: var(--muted);
+  margin-top: 5px;
+}
+
+.close {
+  background: var(--panel2);
+  color: white;
+  border: 1px solid var(--border);
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  font-size: 20px;
+}
+
+.game-score {
+  text-align: center;
+  color: #c3aaff;
+  font-size: 13px;
+  font-weight: 800;
+  margin: 10px 0 15px;
+}
+
+.game-stage {
+  min-height: 280px;
+  background: #0d0d16;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  position: relative;
+  padding: 15px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.game-stage canvas {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  border-radius: 8px;
+  background: #10101c;
+  touch-action: none;
+}
+
+.instructions {
+  text-align: center;
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 1.7;
+  margin-top: 13px;
+}
+
+.result-overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  background: #090912e8;
+  z-index: 4;
+  text-align: center;
+  gap: 12px;
+}
+
+.result-overlay h3 { font-size: 27px; margin: 0; }
+.result-overlay p { color: var(--muted); font-size: 13px; margin: 0; }
+
+.result-overlay button {
+  border: 0;
+  background: var(--purple);
+  color: white;
+  padding: 11px 20px;
+  border-radius: 10px;
+  font-weight: 800;
+}
+
+/* MEMORY */
+
+.memory-grid {
+  display: grid;
+  grid-template-columns: repeat(4,65px);
+  gap: 9px;
+}
+
+.memory-card {
+  width: 65px;
+  height: 69px;
+  border: 1px solid #4e416b;
+  background: #25213a;
+  border-radius: 10px;
+  font-size: 27px;
+  color: white;
+}
+
+.memory-card.open, .memory-card.matched {
+  background: #45316e;
+  border-color: #a27aff;
+}
+
+.memory-card.matched { opacity: .45; }
+
+/* 2048 */
+
+.board-2048 {
+  background: #393348;
+  padding: 8px;
+  border-radius: 10px;
+  display: grid;
+  grid-template-columns: repeat(4,65px);
+  gap: 7px;
+}
+
+.tile {
+  width: 65px;
+  height: 65px;
+  background: #252333;
+  display: grid;
+  place-items: center;
+  border-radius: 7px;
+  font-size: 21px;
+  font-weight: 900;
+  color: #eee;
+}
+
+.tile[data-value="2"] { background: #65558c; }
+.tile[data-value="4"] { background: #7460ae; }
+.tile[data-value="8"] { background: #9867bf; }
+.tile[data-value="16"] { background: #b45aa0; }
+.tile[data-value="32"] { background: #c65c83; }
+.tile[data-value="64"] { background: #d77b54; }
+.tile[data-value="128"],.tile[data-value="256"],
+.tile[data-value="512"],.tile[data-value="1024"],
+.tile[data-value="2048"] { background: #d5a342; color: #211a2b; }
+
+/* MOBILE CONTROLS */
+
+.mobile-controls {
+  display: none;
+  justify-content: center;
+  gap: 14px;
+  margin-top: 12px;
+}
+
+.mobile-controls button {
+  background: #29243c;
+  border: 1px solid #554477;
+  border-radius: 10px;
+  color: white;
+  padding: 12px 23px;
+  font-size: 17px;
+}
+
+/* RESPONSIVE */
+
+@media(max-width:850px) {
+  .games-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .hero-art { right: 3%; font-size: 110px; opacity: .55; }
+}
+
+@media(max-width:580px) {
+  header { padding: 0 16px; height: 65px; }
+  .logo { font-size: 18px; }
+  .online { display: none; }
+  main { padding: 25px 14px 45px; }
+  .hero { padding: 28px 22px; min-height: 260px; }
+  .hero h1 { font-size: 38px; }
+  .hero-art { font-size: 85px; right: -8px; top: 82%; opacity: .32; }
+  .stats { gap: 8px; margin: 15px 0 33px; }
+  .stat { padding: 12px 9px; gap: 7px; }
+  .stat-icon { width: 32px; height: 32px; font-size: 15px; }
+  .stat-number { font-size: 15px; }
+  .stat-label { font-size: 9px; }
+  .section-heading { align-items: stretch; flex-direction: column; }
+  .search { width: 100%; }
+  .games-grid { grid-template-columns: 1fr; gap: 13px; }
+  .game-art { height: 130px; }
+  .game-emoji { font-size: 65px; }
+  .modal-box { padding: 14px; }
+  .memory-grid,.board-2048 { transform: scale(.88); }
+  .mobile-controls { display: flex; }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">
+    <div class="logo-icon">🎮</div>
+    NIK<span>ARCADE</span>
+  </div>
+
+  <div class="header-right">
+    <div class="online">Портал работает</div>
+    <button class="profile" onclick="showRecords()">🏆 Мои рекорды</button>
+  </div>
+</header>
+
+<main>
+
+  <section class="hero">
+    <div class="hero-content">
+      <div class="hero-label">✦ ТВОЯ ИГРОВАЯ ВСЕЛЕННАЯ</div>
+      <h1>Время <span class="gradient">играть!</span></h1>
+      <p>
+        Добро пожаловать в NIKARCADE — здесь тебя ждут
+        игры, испытания и новые рекорды. Выбирай игру и начинай!
+      </p>
+      <button class="hero-button" onclick="scrollToGames()">
+        ▶  Выбрать игру
+      </button>
+    </div>
+    <div class="hero-art">🕹️</div>
+  </section>
+
+  <section class="stats">
+    <div class="stat">
+      <div class="stat-icon">🎮</div>
+      <div>
+        <div class="stat-number" id="totalGames">6</div>
+        <div class="stat-label">ИГР В КАТАЛОГЕ</div>
+      </div>
+    </div>
+
+    <div class="stat">
+      <div class="stat-icon">🏆</div>
+      <div>
+        <div class="stat-number" id="recordsCount">0</div>
+        <div class="stat-label">ЛИЧНЫХ РЕКОРДОВ</div>
+      </div>
+    </div>
+
+    <div class="stat">
+      <div class="stat-icon">⭐</div>
+      <div>
+        <div class="stat-number" id="totalScore">0</div>
+        <div class="stat-label">СУММА РЕКОРДОВ</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="gamesSection">
+    <div class="section-heading">
+      <div>
+        <h2>🎯 Каталог игр</h2>
+        <p>Выбирай любимую игру и устанавливай новые рекорды</p>
+      </div>
+      <input
+        class="search"
+        id="search"
+        type="search"
+        placeholder="🔍 Найти игру..."
+        oninput="filterGames()"
+      >
+    </div>
+
+    <div class="filters">
+      <button class="filter active" data-filter="all">Все игры</button>
+      <button class="filter" data-filter="classic">Классика</button>
+      <button class="filter" data-filter="puzzle">Головоломки</button>
+      <button class="filter" data-filter="action">Аркады</button>
+    </div>
+
+    <div class="games-grid" id="gamesGrid">
+
+      <article class="game-card" data-game="snake" data-category="classic">
+        <div class="game-art art-snake">
+          <div class="game-tag">КЛАССИКА</div>
+          <div class="game-emoji">🐍</div>
+        </div>
+        <div class="game-info">
+          <h3>Змейка</h3>
+          <p>Управляй змейкой, собирай яблоки и не врезайся в стены!</p>
+          <div class="game-footer">
+            <span class="best-score" id="best-snake">🏆 Рекорд: 0</span>
+            <button class="play-button" onclick="openGame('snake')">Играть →</button>
+          </div>
+        </div>
+      </article>
+
+      <article class="game-card" data-game="memory" data-category="puzzle">
+        <div class="game-art art-memory">
+          <div class="game-tag">ГОЛОВОЛОМКА</div>
+          <div class="game-emoji">🧠</div>
+        </div>
+        <div class="game-info">
+          <h3>Мемори</h3>
+          <p>Открывай карточки, находи одинаковые пары и тренируй память.</p>
+          <div class="game-footer">
+            <span class="best-score" id="best-memory">🏆 Рекорд: 0</span>
+            <button class="play-button" onclick="openGame('memory')">Играть →</button>
+          </div>
+        </div>
+      </article>
+
+      <article class="game-card" data-game="clicker" data-category="action">
+        <div class="game-art art-clicker">
+          <div class="game-tag">АРКАДА</div>
+          <div class="game-emoji">⚡</div>
+        </div>
+        <div class="game-info">
+          <h3>Суперкликер</h3>
+          <p>Нажимай на кнопку как можно быстрее за ограниченное время!</p>
+          <div class="game-footer">
+            <span class="best-score" id="best-clicker">🏆 Рекорд: 0</span>
+            <button class="play-button" onclick="openGame('clicker')">Играть →</button>
+          </div>
+        </div>
+      </article>
+
+      <article class="game-card" data-game="pong" data-category="classic">
+        <div class="game-art art-pong">
+          <div class="game-tag">КЛАССИКА</div>
+          <div class="game-emoji">🏓</div>
+        </div>
+        <div class="game-info">
+          <h3>Пинг-понг</h3>
+          <p>Сыграй против компьютера. Кто первым наберёт пять очков?</p>
+          <div class="game-footer">
+            <span class="best-score" id="best-pong">🏆 Рекорд: 0</span>
+            <button class="play-button" onclick="openGame('pong')">Играть →</button>
+          </div>
+        </div>
+      </article>
+
+      <article class="game-card" data-game="racing" data-category="action">
+        <div class="game-art art-racing">
+          <div class="game-tag">АРКАДА</div>
+          <div class="game-emoji">🏎️</div>
+        </div>
+        <div class="game-info">
+          <h3>Неоновые гонки</h3>
+          <p>Уворачивайся от машин, набирай скорость и продержись дольше!</p>
+          <div class="game-footer">
+            <span class="best-score" id="best-racing">🏆 Рекорд: 0</span>
+            <button class="play-button" onclick="openGame('racing')">Играть →</button>
+          </div>
+        </div>
+      </article>
+
+      <article class="game-card" data-game="2048" data-category="puzzle">
+        <div class="game-art art-2048">
+          <div class="game-tag">ГОЛОВОЛОМКА</div>
+          <div class="game-emoji">🔢</div>
+        </div>
+        <div class="game-info">
+          <h3>2048</h3>
+          <p>Соединяй одинаковые числа и попробуй получить плитку 2048!</p>
+          <div class="game-footer">
+            <span class="best-score" id="best-2048">🏆 Рекорд: 0</span>
+            <button class="play-button" onclick="openGame('2048')">Играть →</button>
+          </div>
+        </div>
+      </article>
+
+      <div class="empty" id="empty">😕 Игры не найдены. Попробуй другой запрос.</div>
+
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="logo" style="justify-content:center;font-size:17px;margin-bottom:10px">
+    🎮 NIK<span>ARCADE</span>
+  </div>
+  Твоя игровая вселенная · 2026
+</footer>
+
+<!-- GAME MODAL -->
+
+<div class="modal" id="modal" onclick="outsideClose(event)">
+  <div class="modal-box">
+    <div class="modal-head">
+      <div>
+        <div class="modal-title" id="modalTitle">Игра</div>
+        <div class="modal-subtitle" id="modalSubtitle">Удачи!</div>
+      </div>
+      <button class="close" onclick="closeGame()">×</button>
+    </div>
+
+    <div class="game-score" id="gameScore">Счёт: 0</div>
+    <div class="game-stage" id="gameStage"></div>
+    <div class="mobile-controls" id="mobileControls"></div>
+    <div class="instructions" id="instructions"></div>
+  </div>
+</div>
+
+<script>
+const gameNames = {
+  snake: "🐍 Змейка",
+  memory: "🧠 Мемори",
+  clicker: "⚡ Суперкликер",
+  pong: "🏓 Пинг-понг",
+  racing: "🏎️ Неоновые гонки",
+  "2048": "🔢 2048"
+};
+
+const STORAGE_KEY = "nikarcade_records_v1";
+
+let records = {};
+try {
+  records = JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}");
+  if (!records || typeof records !== "object" || Array.isArray(records)) records = {};
+} catch {
+  records = {};
+}
+
+let currentGame = null;
+let score = 0;
+let timer = null;
+let raf = null;
+let keyHandler = null;
+let gameOver = false;
+let touchActions = {};
+
+function saveRecords() {
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(records));
+  } catch (error) {
+    console.warn("Не удалось сохранить рекорды", error);
+  }
+}
+
+function setScore(value) {
+  score = Math.max(0, Math.floor(value));
+  document.getElementById("gameScore").textContent = "Счёт: " + score;
+}
+
+function updateStats() {
+  const values = Object.values(records);
+  const count = values.filter(value => Number(value) > 0).length;
+  const total = values.reduce((sum, value) => sum + (Number(value) || 0), 0);
+
+  document.getElementById("recordsCount").textContent = count;
+  document.getElementById("totalScore").textContent = total;
+
+  Object.keys(gameNames).forEach(id => {
+    const element = document.getElementById("best-" + id);
+    if (element) element.textContent = "🏆 Рекорд: " + (records[id] || 0);
+  });
+}
+
+function addKeyHandler(handler) {
+  keyHandler = handler;
+  document.addEventListener("keydown", keyHandler);
+}
+
+function clearGame() {
+  if (timer) clearInterval(timer);
+  if (raf) cancelAnimationFrame(raf);
+  if (keyHandler) document.removeEventListener("keydown", keyHandler);
+
+  timer = null;
+  raf = null;
+  keyHandler = null;
+  touchActions = {};
+  document.getElementById("mobileControls").innerHTML = "";
+}
+
+function openGame(id) {
+  currentGame = id;
+  document.getElementById("modal").classList.add("show");
+  document.body.style.overflow = "hidden";
+  startGame(id);
+}
+
+function startGame(id) {
+  clearGame();
+  currentGame = id;
+  gameOver = false;
+  setScore(0);
+
+  document.getElementById("modalTitle").textContent = gameNames[id] || id;
+  document.getElementById("gameStage").innerHTML = "";
+  document.getElementById("instructions").textContent = "";
+  document.getElementById("mobileControls").innerHTML = "";
+
+  const setup = {
+    snake: initSnake,
+    memory: initMemory,
+    clicker: initClicker,
+    pong: initPong,
+    racing: initRacing,
+    "2048": init2048
+  };
+
+  if (setup[id]) setup[id]();
+}
+
+function closeGame() {
+  clearGame();
+  document.getElementById("modal").classList.remove("show");
+  document.body.style.overflow = "";
+  currentGame = null;
+}
+
+function outsideClose(event) {
+  if (event.target.id === "modal") closeGame();
+}
+
+function finishGame(message = "Игра окончена") {
+  if (gameOver) return;
+  gameOver = true;
+
+  if (timer) clearInterval(timer);
+  if (raf) cancelAnimationFrame(raf);
+  if (keyHandler) document.removeEventListener("keydown", keyHandler);
+
+  timer = null;
+  raf = null;
+  keyHandler = null;
+
+  if (score > (records[currentGame] || 0)) {
+    records[currentGame] = score;
+    saveRecords();
+    updateStats();
+  }
+
+  const overlay = document.createElement("div");
+  overlay.className = "result-overlay";
+
+  const title = document.createElement("h3");
+  title.textContent = message;
+
+  const result = document.createElement("p");
+  result.textContent = "Твой результат: " + score;
+
+  const retry = document.createElement("button");
+  retry.textContent = "↻ Играть снова";
+  retry.onclick = () => startGame(currentGame);
+
+  overlay.append(title, result, retry);
+  document.getElementById("gameStage").appendChild(overlay);
+}
+
+function makeCanvas(width, height) {
+  const canvas = document.createElement("canvas");
+  canvas.width = width;
+  canvas.height = height;
+  document.getElementById("gameStage").appendChild(canvas);
+  return { canvas, ctx: canvas.getContext("2d") };
+}
+
+function setInstructions(text) {
+  document.getElementById("instructions").textContent = text;
+}
+
+function makeControls(buttons) {
+  const box = document.getElementById("mobileControls");
+  box.innerHTML = "";
+
+  buttons.forEach(item => {
+    const button = document.createElement("button");
+    button.textContent = item.label;
+    button.addEventListener("click", item.action);
+    box.appendChild(button);
+  });
+}
+
+/* SNAKE */
+
+function initSnake() {
+  const { canvas, ctx } = makeCanvas(400, 400);
+  const cell = 20;
+  let snake = [{x: 10, y: 10}, {x: 9, y: 10}, {x: 8, y: 10}];
+  let direction = {x: 1, y: 0};
+  let nextDirection = {x: 1, y: 0};
+  let food = randomFood();
+  let points = 0;
+
+  function randomFood() {
+    let position;
+    do {
+      position = {
+        x: Math.floor(Math.random() * 20),
+        y: Math.floor(Math.random() * 20)
+      };
+    } while (snake.some(part => part.x === position.x && part.y === position.y));
+    return position;
+  }
+
+  function changeDirection(x, y) {
+    if (direction.x + x === 0 && direction.y + y === 0) return;
+    nextDirection = {x, y};
+  }
+
+  const keys = {
+    ArrowUp: [0,-1], w: [0,-1],
+    ArrowDown: [0,1], s: [0,1],
+    ArrowLeft: [-1,0], a: [-1,0],
+    ArrowRight: [1,0], d: [1,0]
+  };
+
+  addKeyHandler(event => {
+    const move = keys[event.key] || keys[event.key.toLowerCase()];
+    if (move) {
+      event.preventDefault();
+      changeDirection(...move);
+    }
+  });
+
+  makeControls([
+    {label:"←", action:() => changeDirection(-1,0)},
+    {label:"↑", action:() => changeDirection(0,-1)},
+    {label:"↓", action:() => changeDirection(0,1)},
+    {label:"→", action:() => changeDirection(1,0)}
+  ]);
+
+  function draw() {
+    ctx.fillStyle = "#111b1a";
+    ctx.fillRect(0,0,400,400);
+
+    ctx.strokeStyle = "#ffffff09";
+    for (let i = 0; i <= 400; i += cell) {
+      ctx.beginPath(); ctx.moveTo(i,0); ctx.lineTo(i,400); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(0,i); ctx.lineTo(400,i); ctx.stroke();
+    }
+
+    ctx.fillStyle = "#ff6b75";
+    ctx.beginPath();
+    ctx.arc(food.x*cell+10, food.y*cell+10, 8, 0, Math.PI*2);
+    ctx.fill();
+
+    snake.forEach((part,index) => {
+      ctx.fillStyle = index === 0 ? "#a7ff9c" : "#48bd79";
+      ctx.beginPath();
+      ctx.roundRect(part.x*cell+2,part.y*cell+2,16,16,5);
+      ctx.fill();
+    });
+  }
+
+  function tick() {
+    if (gameOver) return;
+    direction = nextDirection;
+
+    const head = {
+      x: snake[0].x + direction.x,
+      y: snake[0].y + direction.y
+    };
+
+    const ate = head.x === food.x && head.y === food.y;
+    const body = ate ? snake : snake.slice(0,-1);
+
+    if (head.x < 0 || head.y < 0 || head.x >= 20 || head.y >= 20 ||
+        body.some(part => part.x === head.x && part.y === head.y)) {
+      finishGame("Змейка закончила игру!");
+      return;
+    }
+
+    snake.unshift(head);
+
+    if (ate) {
+      points += 10;
+      setScore(points);
+      food = randomFood();
+    } else {
+      snake.pop();
+    }
+
+    draw();
+  }
+
+  draw();
+  timer = setInterval(tick,120);
+  setInstructions("Управление: стрелки клавиатуры или WASD. Собирай яблоки!");
+}
+
+/* MEMORY */
+
+function initMemory() {
+  const symbols = ["🍎","🚀","🐱","🌟","🍕","🎈","🎮","🐸"];
+  const deck = [...symbols,...symbols].sort(() => Math.random() - .5);
+  const stage = document.getElementById("gameStage");
+  const grid = document.createElement("div");
+  grid.className = "memory-grid";
+  stage.appendChild(grid);
+
+  let first = null;
+  let locked = false;
+  let matched = 0;
+  let moves = 0;
+
+  deck.forEach((symbol,index) => {
+    const button = document.createElement("button");
+    button.className = "memory-card";
+    button.textContent = "?";
+
+    button.addEventListener("click", () => {
+      if (locked || button.classList.contains("matched") ||
+          button.classList.contains("open")) return;
+
+      button.textContent = symbol;
+      button.classList.add("open");
+
+      if (first === null) {
+        first = {button,symbol};
+        return;
+      }
+
+      moves++;
+      const second = {button,symbol};
+      locked = true;
+
+      if (first.symbol === second.symbol) {
+        first.button.classList.add("matched");
+        second.button.classList.add("matched");
+        matched += 2;
+        setScore(matched / 2 * 100);
+        first = null;
+        locked = false;
+
+        if (matched === deck.length) finishGame("Все пары найдены!");
+      } else {
+        const previous = first;
+        first = null;
+        setTimeout(() => {
+          previous.button.textContent = "?";
+          second.button.textContent = "?";
+          previous.button.classList.remove("open");
+          second.button.classList.remove("open");
+          locked = false;
+        },700);
+      }
+    });
+
+    grid.appendChild(button);
+  });
+
+  setInstructions("Найди все 8 пар одинаковых карточек. Чем меньше ошибок, тем лучше!");
+}
+
+/* CLICKER */
+
+function initClicker() {
+  const stage = document.getElementById("gameStage");
+  stage.style.flexDirection = "column";
+
+  const label = document.createElement("div");
+  label.style.cssText = "font-size:17px;font-weight:800;margin-bottom:12px";
+  label.textContent = "У тебя есть 20 секунд!";
+
+  const button = document.createElement("button");
+  button.textContent = "НАЖМИ МЕНЯ!";
+  button.style.cssText = `
+    width:190px;height:190px;border-radius:50%;
+    border:6px solid #c69aff;background:linear-gradient(135deg,#a66bff,#6232d9);
+    color:white;font-size:19px;font-weight:900;
+    box-shadow:0 0 50px #8b5aff55;transition:transform .06s;
+  `;
+
+  const time = document.createElement("div");
+  time.style.cssText = "font-size:14px;color:#d0baff;margin-top:17px;font-weight:800";
+  time.textContent = "Осталось: 20 сек.";
+
+  let remaining = 20;
+  let clicks = 0;
+
+  button.onclick = () => {
+    if (gameOver) return;
+    clicks++;
+    setScore(clicks);
+    button.style.transform = "scale(.94)";
+    setTimeout(() => button.style.transform = "scale(1)",60);
+  };
+
+  stage.append(label,button,time);
+
+  timer = setInterval(() => {
+    remaining--;
+    time.textContent = "Осталось: " + remaining + " сек.";
+    if (remaining <= 0) finishGame("Время вышло!");
+  },1000);
+
+  setInstructions("Нажимай на большую кнопку как можно быстрее!");
+}
+
+/* PONG */
+
+function initPong() {
+  const {canvas,ctx} = makeCanvas(600,360);
+
+  let playerY = 135;
+  let aiY = 135;
+  let ball = {x:300,y:180,vx:4,vy:3};
+  let playerPoints = 0;
+  let aiPoints = 0;
+  const paddleH = 85;
+  const keys = {};
+
+  addKeyHandler(event => {
+    if (["ArrowUp","ArrowDown","w","s","W","S"].includes(event.key)) {
+      event.preventDefault();
+      keys[event.key.toLowerCase()] = true;
+      keys[event.key] = true;
+    }
+  });
+
+  document.addEventListener("keyup", pongKeyUp);
+  function pongKeyUp(event) {
+    keys[event.key.toLowerCase()] = false;
+    keys[event.key] = false;
+  }
+
+  const previousHandler = keyHandler;
+  keyHandler = event => {
+    if (previousHandler) previousHandler(event);
+    if (event.type === "keydown") {
+      keys[event.key.toLowerCase()] = true;
+      keys[event.key] = true;
+    }
+  };
+
+  makeControls([
+    {label:"↑",action:() => {playerY = Math.max(0,playerY-25)}},
+    {label:"↓",action:() => {playerY = Math.min(360-paddleH,playerY+25)}}
+  ]);
+
+  function draw() {
+    ctx.fillStyle = "#101b2a";
+    ctx.fillRect(0,0,600,360);
+
+    ctx.strokeStyle = "#ffffff55";
+    ctx.setLineDash([8,10]);
+    ctx.beginPath(); ctx.moveTo(300,0); ctx.lineTo(300,360); ctx.stroke();
+    ctx.setLineDash([]);
+
+    ctx.fillStyle = "#8acfff";
+    ctx.fillRect(16,playerY,12,paddleH);
+    ctx.fillStyle = "#e19bff";
+    ctx.fillRect(572,aiY,12,paddleH);
+
+    ctx.fillStyle = "white";
+    ctx.beginPath(); ctx.arc(ball.x,ball.y,9,0,Math.PI*2); ctx.fill();
+
+    ctx.font = "bold 30px Arial";
+    ctx.fillText(playerPoints,250,42);
+    ctx.fillText(aiPoints,335,42);
+  }
+
+  function resetBall(direction) {
+    ball = {x:300,y:180,vx:4*direction,vy:(Math.random()-.5)*5};
+  }
+
+  function loop() {
+    if (gameOver) return;
+
+    if (keys.ArrowUp || keys.w) playerY -= 6;
+    if (keys.ArrowDown || keys.s) playerY += 6;
+    playerY = Math.max(0,Math.min(360-paddleH,playerY));
+
+    aiY += (ball.y - (aiY+paddleH/2)) * .055;
+    aiY = Math.max(0,Math.min(360-paddleH,aiY));
+
+    ball.x += ball.vx;
+    ball.y += ball.vy;
+
+    if (ball.y < 9 || ball.y > 351) ball.vy *= -1;
+
+    if (ball.vx < 0 && ball.x < 36 &&
+        ball.y > playerY && ball.y < playerY+paddleH) {
+      ball.vx = Math.abs(ball.vx)*1.04;
+      ball.vy += (ball.y-(playerY+paddleH/2))*.08;
+    }
+
+    if (ball.vx > 0 && ball.x > 564 &&
+        ball.y > aiY && ball.y < aiY+paddleH) {
+      ball.vx = -Math.abs(ball.vx)*1.04;
+      ball.vy += (ball.y-(aiY+paddleH/2))*.06;
+    }
+
+    if (ball.x < 0) {
+      aiPoints++;
+      resetBall(1);
+    }
+
+    if (ball.x > 600) {
+      playerPoints++;
+      resetBall(-1);
+    }
+
+    setScore(playerPoints);
+
+    if (playerPoints >= 5 || aiPoints >= 5) {
+      draw();
+      finishGame(playerPoints >= 5 ? "Ты победил!" : "Компьютер победил!");
+      return;
+    }
+
+    draw();
+    raf = requestAnimationFrame(loop);
+  }
+
+  draw();
+  loop();
+  setInstructions("Управление: W/S или стрелки вверх/вниз. Играй до пяти очков!");
+
+  // Remove the extra key-up listener when the game closes.
+  const oldClear = clearGame;
+}
+
+/* RACING */
+
+function initRacing() {
+  const {canvas,ctx} = makeCanvas(360,520);
+  const car = {lane:1,y:425};
+  let obstacles = [];
+  let frames = 0;
+  let points = 0;
+  let speed = 4;
+
+  function moveCar(delta) {
+    car.lane = Math.max(0,Math.min(2,car.lane+delta));
+  }
+
+  addKeyHandler(event => {
+    if (["ArrowLeft","ArrowRight","a","d","A","D"].includes(event.key)) {
+      event.preventDefault();
+      if (event.key === "ArrowLeft" || event.key.toLowerCase() === "a") moveCar(-1);
+      if (event.key === "ArrowRight" || event.key.toLowerCase() === "d") moveCar(1);
+    }
+  });
+
+  makeControls([
+    {label:"←",action:() => moveCar(-1)},
+    {label:"→",action:() => moveCar(1)}
+  ]);
+
+  function roundedRect(x,y,w,h,r,color) {
+    ctx.fillStyle = color;
+    ctx.beginPath();
+    ctx.roundRect(x,y,w,h,r);
+    ctx.fill();
+  }
+
+  function draw() {
+    ctx.fillStyle = "#252535";
+    ctx.fillRect(0,0,360,520);
+
+    ctx.fillStyle = "#343447";
+    ctx.fillRect(28,0,304,520);
+
+    ctx.fillStyle = "#e7d17b";
+    ctx.fillRect(25,0,4,520);
+    ctx.fillRect(331,0,4,520);
+
+    ctx.strokeStyle = "#ffffff66";
+    ctx.lineWidth = 3;
+    ctx.setLineDash([25,22]);
+    ctx.beginPath(); ctx.moveTo(129,0); ctx.lineTo(129,520); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(231,0); ctx.lineTo(231,520); ctx.stroke();
+    ctx.setLineDash([]);
+
+    obstacles.forEach(o => {
+      roundedRect(45+o.lane*102,o.y,50,74,9,o.color);
+      roundedRect(54+o.lane*102,o.y+9,32,18,5,"#a7d7ee");
+      roundedRect(54+o.lane*102,o.y+48,32,12,3,"#ffd6a3");
+    });
+
+    const x = 54 + car.lane*102;
+    roundedRect(x,car.y,50,74,9,"#a56dff");
+    roundedRect(x+9,car.y+9,32,18,5,"#d8bdff");
+    roundedRect(x+9,car.y+48,32,12,3,"#ffffff");
+
+    ctx.fillStyle = "#fff";
+    ctx.font = "bold 14px Arial";
+    ctx.fillText("NIKARCADE RACING",12,24);
+  }
+
+  function loop() {
+    if (gameOver) return;
+
+    frames++;
+    if (frames % 48 === 0) {
+      obstacles.push({
+        lane:Math.floor(Math.random()*3),
+        y:-85,
+        color:["#e66c78","#5eade4","#e2ac56"][Math.floor(Math.random()*3)]
+      });
+    }
+
+    speed = Math.min(9,4+points/500);
+    obstacles.forEach(o => o.y += speed);
+    obstacles = obstacles.filter(o => o.y < 540);
+
+    const carX = 54+car.lane*102;
+    const hit = obstacles.some(o =>
+      o.lane === car.lane &&
+      o.y+65 > car.y+10 &&
+      o.y < car.y+65
+    );
+
+    if (hit) {
+      draw();
+      finishGame("Столкновение!");
+      return;
+    }
+
+    points++;
+    if (frames % 5 === 0) setScore(points);
+
+    draw();
+    raf = requestAnimationFrame(loop);
+  }
+
+  loop();
+  setInstructions("Управление: стрелки влево/вправо или A/D. Избегай других машин!");
+}
+
+/* 2048 */
+
+function init2048() {
+  const stage = document.getElementById("gameStage");
+  const boardElement = document.createElement("div");
+  boardElement.className = "board-2048";
+  stage.appendChild(boardElement);
+
+  let board = Array(16).fill(0);
+  let total = 0;
+
+  function spawn() {
+    const empty = board.map((v,i) => v === 0 ? i : -1).filter(i => i >= 0);
+    if (!empty.length) return;
+    const index = empty[Math.floor(Math.random()*empty.length)];
+    board[index] = Math.random() < .9 ? 2 : 4;
+  }
+
+  function render() {
+    boardElement.innerHTML = "";
+    board.forEach(value => {
+      const tile = document.createElement("div");
+      tile.className = "tile";
+      tile.textContent = value || "";
+      tile.dataset.value = value || "0";
+      boardElement.appendChild(tile);
+    });
+  }
+
+  function move(direction) {
+    if (gameOver) return;
+
+    const previous = board.slice();
+    let gained = 0;
+
+    for (let line = 0; line < 4; line++) {
+      let indexes = [];
+
+      for (let i = 0; i < 4; i++) {
+        if (direction === "left" || direction === "right") {
+          indexes.push(line*4+i);
+        } else {
+          indexes.push(i*4+line);
+        }
+      }
+
+      if (direction === "right" || direction === "down") indexes.reverse();
+
+      let values = indexes.map(i => board[i]).filter(v => v !== 0);
+      const merged = [];
+
+      for (let i = 0; i < values.length; i++) {
+        if (values[i] === values[i+1]) {
+          const doubled = values[i]*2;
+          merged.push(doubled);
+          gained += doubled;
+          i++;
+        } else {
+          merged.push(values[i]);
+        }
+      }
+
+      while (merged.length < 4) merged.push(0);
+      indexes.forEach((index,i) => board[index] = merged[i]);
+    }
+
+    if (board.every((value,i) => value === previous[i])) return;
+
+    total += gained;
+    setScore(total);
+    spawn();
+    render();
+
+    if (!canMove()) finishGame("Игра завершена!");
+  }
+
+  function canMove() {
+    if (board.includes(0)) return true;
+    for (let row = 0; row < 4; row++) {
+      for (let col = 0; col < 4; col++) {
+        const i = row*4+col;
+        if (col < 3 && board[i] === board[i+1]) return true;
+        if (row < 3 && board[i] === board[i+4]) return true;
+      }
+    }
+    return false;
+  }
+
+  const directions = {
+    ArrowLeft:"left", ArrowRight:"right",
+    ArrowUp:"up", ArrowDown:"down"
+  };
+
+  addKeyHandler(event => {
+    if (directions[event.key]) {
+      event.preventDefault();
+      move(directions[event.key]);
+    }
+  });
+
+  makeControls([
+    {label:"←",action:() => move("left")},
+    {label:"↑",action:() => move("up")},
+    {label:"↓",action:() => move("down")},
+    {label:"→",action:() => move("right")}
+  ]);
+
+  spawn();
+  spawn();
+  render();
+
+  setInstructions("Соединяй одинаковые числа. Управление — стрелки клавиатуры или кнопки ниже.");
+}
+
+/* FILTERS AND NAVIGATION */
+
+let activeFilter = "all";
+
+function filterGames() {
+  const query = document.getElementById("search").value.toLowerCase();
+  let visible = 0;
+
+  document.querySelectorAll(".game-card").forEach(card => {
+    const category = card.dataset.category;
+    const name = card.innerText.toLowerCase();
+
+    const matchesCategory = activeFilter === "all" || category === activeFilter;
+    const matchesSearch = name.includes(query);
+
+    card.style.display = matchesCategory && matchesSearch ? "" : "none";
+    if (matchesCategory && matchesSearch) visible++;
+  });
+
+  document.getElementById("empty").style.display = visible ? "none" : "block";
+}
+
+document.querySelectorAll(".filter").forEach(button => {
+  button.addEventListener("click",() => {
+    document.querySelectorAll(".filter").forEach(b => b.classList.remove("active"));
+    button.classList.add("active");
+    activeFilter = button.dataset.filter;
+    filterGames();
+  });
+});
+
+function scrollToGames() {
+  document.getElementById("gamesSection").scrollIntoView({behavior:"smooth"});
+}
+
+function showRecords() {
+  const list = Object.entries(gameNames)
+    .map(([id,name]) => name + ": " + (records[id] || 0))
+    .join("\n");
+
+  alert("🏆 ТВОИ РЕКОРДЫ\n\n" + list);
+}
+
+document.addEventListener("keydown",event => {
+  if (event.key === "Escape" && document.getElementById("modal").classList.contains("show")) {
+    closeGame();
+  }
+});
+
+updateStats();
+</script>
+
+</body>
+</html>
